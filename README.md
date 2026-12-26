@@ -6,8 +6,9 @@ Smart Waste Collection & Recycling Platform
  
 | Name | Link |
 |---|---|
-| Live Website | [Add frontend URL](https://your-frontend-url) |
-| Back-end Repo | [Add backend URL](https://your-backend-url) |
+| Live Website | [Click here](https://cycle-grid-frontend.vercel.app) |
+| Back-end Repo | [Click here](https://github.com/Habib1127/Cycle-Grid---Backend) |
+| Back end Website | [Click here](https://cycle-grid-backend.onrender.com) |
 
  
 ## 📖 About
