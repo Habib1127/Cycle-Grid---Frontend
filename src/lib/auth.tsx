@@ -33,7 +33,7 @@ interface AuthContextValue {
     address?: string;
   }) => Promise<User>;
   logout: () => void;
-  loginWithGoogle: () => Promise<void>;
+  loginWithGoogle: (signUp?: boolean) => Promise<void>;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
 }
 
@@ -107,11 +107,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  const loginWithGoogle = useCallback(async () => {
+  const loginWithGoogle = useCallback(async (signUp = false) => {
     const res = await fetch('/api/better-auth/sign-in/social', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ provider: 'google', callbackURL: `${window.location.origin}/login?google=1` }),
+      body: JSON.stringify({
+        provider: 'google',
+        requestSignUp: signUp,
+        callbackURL: `${window.location.origin}/login?google=1`,
+        errorCallbackURL: `${window.location.origin}/login`,
+      }),
     });
     const data = await res.json();
     if (data.url) window.location.assign(data.url);

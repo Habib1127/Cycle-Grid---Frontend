@@ -7,7 +7,7 @@
  * Customer registration with client-side validation and password eye toggles.
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useRouter } from '../lib/router';
 import { useAuth } from '../lib/auth';
 import { getDashboardPathForRole } from '../lib/api';
@@ -20,6 +20,12 @@ export function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('error') === 'signup_disabled') {
+      setNotice('No account found for this Google email. Please register first.');
+    }
+  }, []);
   const [submitting, setSubmitting] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -280,7 +286,7 @@ export function RegisterPage() {
           {bootstrapStatus.googleOAuthConfigured && (
             <button
               type="button"
-              onClick={() => loginWithGoogle()}
+              onClick={() => loginWithGoogle(true)}
               className="w-full py-2.5 text-sm font-semibold text-ink bg-surface border border-border rounded-lg hover:bg-surface-muted transition-colors"
             >
               Register with Google
